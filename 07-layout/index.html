@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsPoint - Новости</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-icon">📰</span>
+                <span class="logo-text">NewsPoint</span>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#">Главная</a>
+                <a href="#">Политика</a>
+                <a href="#">Экономика</a>
+                <a href="#">Технологии</a>
+                <a href="#">Спорт</a>
+                <a href="#">Культура</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-search">🔍</button>
+                <button class="btn-primary">Подписаться</button>
+                
+                <!-- Переключатель Desktop/Mobile (Ручной режим) -->
+                <div class="view-toggle">
+                    <button id="btn-desktop" class="active" title="Desktop">🖥️</button>
+                    <button id="btn-mobile" title="Mobile">📱</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+
+        <!-- Категории (Flexbox) -->
+        <nav class="categories">
+            <a href="#" class="active">Все</a>
+            <a href="#">Политика</a>
+            <a href="#">Экономика</a>
+            <a href="#">Технологии</a>
+            <a href="#">Спорт</a>
+            <a href="#">Культура</a>
+        </nav>
+
+        <!-- Основная Grid-композиция -->
+        <div class="grid-container">
+            
+            <!-- Главная новость -->
+            <article class="main-news">
+                <div class="main-news-img">
+                    <img src="img/main-news.jpg" alt="Главная новость">
+                </div>
+                <div class="main-news-content">
+                    <span class="category-tag">Технологии</span>
+                    <h1>Новые возможности для развития городов</h1>
+                    <p>Городские власти объявили о запуске масштабной программы цифровизации, которая затронет все сферы жизни...</p>
+                    <span class="date">12 августа 2025</span>
+                    <a href="#" class="read-more">Читать полностью →</a>
+                </div>
+            </article>
+
+            <!-- Лента новостей (Grid) -->
+            <section class="news-feed">
+                <h2>Лента новостей</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <img src="img/news1.jpg" alt="Новость 1">
+                        <span class="category-tag">Экономика</span>
+                        <h3>В России запустили новый инвестиционный фонд</h3>
+                        <span class="date">12 августа 2025</span>
+                    </article>
+                    <article class="news-card">
+                        <img src="img/news2.jpg" alt="Новость 2">
+                        <span class="category-tag">Культура</span>
+                        <h3>Искусство в эпоху цифровизации</h3>
+                        <span class="date">12 августа 2025</span>
+                    </article>
+                    <article class="news-card">
+                        <img src="img/news3.jpg" alt="Новость 3">
+                        <span class="category-tag">Политика</span>
+                        <h3>В столице открылся новый культурный центр</h3>
+                        <span class="date">12 августа 2025</span>
+                    </article>
+                    <article class="news-card">
+                        <img src="img/news4.jpg" alt="Новость 4">
+                        <span class="category-tag">Спорт</span>
+                        <h3>Сборная России выиграла чемпионат мира</h3>
+                        <span class="date">12 августа 2025</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Сайдбар (Популярное) -->
+            <aside class="sidebar">
+                <h2>Популярное</h2>
+                <ol class="popular-list">
+                    <li>
+                        <span class="num">1</span>
+                        <a href="#">Как цифровые технологии меняют нашу жизнь</a>
+                    </li>
+                    <li>
+                        <span class="num">2</span>
+                        <a href="#">Новые стандарты в образовании</a>
+                    </li>
+                    <li>
+                        <span class="num">3</span>
+                        <a href="#">Экологические инициативы городов</a>
+                    </li>
+                    <li>
+                        <span class="num">4</span>
+                        <a href="#">Развитие транспортной инфраструктуры</a>
+                    </li>
+                    <li>
+                        <span class="num">5</span>
+                        <a href="#">Культурные события этого года</a>
+                    </li>
+                </ol>
+            </aside>
+        </div>
+
+        <!-- Подписка -->
+        <section class="subscribe">
+            <div class="subscribe-content">
+                <h2>Будьте в курсе событий</h2>
+                <p>Подпишитесь на нашу рассылку, чтобы получать самые свежие новости первыми.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit" class="btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="logo">
+                <span class="logo-icon">📰</span>
+                <span class="logo-text">NewsPoint</span>
+            </div>
+            <p>© 2025 NewsPoint. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
