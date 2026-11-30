@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTravel - Экологический туризм</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">EcoTravel</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Направления</a>
+                <a href="#">О нас</a>
+                <a href="#">Блоги</a>
+                <a href="#">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-search">🔍</button>
+                <button class="btn-primary">Войти</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер (Hero) -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">ПУТЕШЕСТВИЯ ОТКРЫВАЮТ</span>
+                <h1>Открывай мир. Сохраняй его красивым.</h1>
+                <p>Экологичные путешествия, которые вдохновляют и меняют мир к лучшему.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large">Найти тур →</button>
+                    <button class="btn-play">▶ Смотреть видео</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма поиска (Блок поверх баннера) -->
+    <div class="container">
+        <div class="search-panel">
+            <div class="search-field">
+                <label>Куда поедем?</label>
+                <input type="text" placeholder="Выберите направление">
+            </div>
+            <div class="search-field">
+                <label>Когда?</label>
+                <input type="date">
+            </div>
+            <div class="search-field">
+                <label>Кто едет?</label>
+                <select>
+                    <option>2 взрослых</option>
+                    <option>1 взрослый</option>
+                    <option>Семья с детьми</option>
+                </select>
+            </div>
+            <button class="btn-primary btn-search-submit">Найти</button>
+        </div>
+    </div>
+
+    <!-- Преимущества -->
+    <section class="features container">
+        <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Экологичные туры</h3>
+            <p>Путешествия с заботой о природе</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Лучшие места</h3>
+            <p>Только проверенные направления</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💎</div>
+            <h3>Выгодные цены</h3>
+            <p>Честные цены без скрытых платежей</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Безопасные путешествия</h3>
+            <p>Ваша безопасность — наш приоритет</p>
+        </div>
+    </section>
+
+    <!-- Популярные направления -->
+    <section class="directions container">
+        <div class="section-header">
+            <h2>Популярные направления</h2>
+            <a href="#" class="link-more">Смотреть все →</a>
+        </div>
+        <div class="directions-grid">
+            <!-- Карточка 1 -->
+            <article class="direction-card">
+                <div class="card-img-wrapper">
+                    <img src="img/alps.jpg" alt="Альпы">
+                    <span class="card-price">от 45 000 ₽</span>
+                </div>
+                <div class="card-info">
+                    <h3>Альпы</h3>
+                    <p>Франция, Швейцария</p>
+                </div>
+            </article>
+            <!-- Карточка 2 -->
+            <article class="direction-card">
+                <div class="card-img-wrapper">
+                    <img src="img/baikal.jpg" alt="Байкал">
+                    <span class="card-price">от 52 000 ₽</span>
+                </div>
+                <div class="card-info">
+                    <h3>Байкал</h3>
+                    <p>Иркутская область</p>
+                </div>
+            </article>
+            <!-- Карточка 3 -->
+            <article class="direction-card">
+                <div class="card-img-wrapper">
+                    <img src="img/kamchatka.jpg" alt="Камчатка">
+                    <span class="card-price">от 78 000 ₽</span>
+                </div>
+                <div class="card-info">
+                    <h3>Камчатка</h3>
+                    <p>Камчатский край</p>
+                </div>
+            </article>
+            <!-- Карточка 4 -->
+            <article class="direction-card">
+                <div class="card-img-wrapper">
+                    <img src="img/karelia.jpg" alt="Карелия">
+                    <span class="card-price">от 36 000 ₽</span>
+                </div>
+                <div class="card-info">
+                    <h3>Карелия</h3>
+                    <p>Республика Карелия</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews container">
+        <div class="section-header">
+            <h2>Отзывы наших путешественников</h2>
+            <a href="#" class="link-more">Смотреть все →</a>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p class="review-text">"Незабываемое путешествие! Природа, люди, атмосфера — всё было на высшем уровне!"</p>
+                <div class="review-author">
+                    <strong>Анна М.</strong>
+                    <span>Альпы, июнь 2024</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Очень понравилась организация тура. Всё продумано до мелочей. Обязательно поеду ещё!"</p>
+                <div class="review-author">
+                    <strong>Дмитрий К.</strong>
+                    <span>Байкал, март 2024</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Лучший отдых в моей жизни! Красота невероятная, гиды — профессионалы своего дела."</p>
+                <div class="review-author">
+                    <strong>Елена С.</strong>
+                    <span>Камчатка, август 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">🌿</span>
+                    <span class="logo-text">EcoTravel</span>
+                </div>
+                <p>© 2025 EcoTravel. Все права защищены.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Направления</a>
+                <a href="#">О нас</a>
+                <a href="#">Блоги</a>
+                <a href="#">Контакты</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
