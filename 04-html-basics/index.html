@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Практическая работа №4 - Базовые теги HTML">
+    <title>Практическая работа №4 - Главная</title>
+
+    <style>
+        /* Общие стили для главной страницы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #0d75ec;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 30px 0;
+        }
+
+        /* Стили для карточек заданий */
+        .task-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #fafafa;
+        }
+
+        .task-card h3 {
+            margin-top: 0;
+            color: #0d75ec;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: #0d75ec;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn-link:hover {
+            background-color: #085bb5;
+        }
+
+        /* Стили для таблицы */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Практическая работа №4</h1>
+        <p>Знакомство с базовыми тегами HTML</p>
+    </header>
+
+    <!-- Навигация по всем созданным файлам -->
+    <nav>
+        <a href="welcome.html">Задание 1 (Текст)</a>
+        <a href="signs.html">Задание 2 (Знаки)</a>
+        <a href="todo_list.html">Задание 4 (ToDo)</a>
+        <a href="404.html">Страница 404</a>
+    </nav>
+
+    <main>
+        <!-- Блок 1: Структура и текст (Задание 1) -->
+        <section class="task-card">
+            <h2>Задание 1. Структура HTML и текстовый контент</h2>
+            <p>
+                <time datetime="2024-11-23">Сегодня</time> я начал изучать язык разметки <strong>HTML</strong> 
+                и каскадные таблицы стилей <strong>CSS</strong>.
+            </p>
+            <p>Эта страница является демонстрацией базовой структуры HTML-документа. Для просмотра полного выполнения первого задания перейдите по ссылке.</p>
+            <a href="welcome.html" class="btn-link">Открыть welcome.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 2: SVG и графика (Задание 2) -->
+        <section class="task-card">
+            <h2>Задание 2. Размещение графики (Дорожные знаки)</h2>
+            <p>В отдельном файле реализовано размещение изображений дорожных знаков. 
+            Использована библиотека jQuery для отображения всплывающих подсказок (Tooltip) при наведении курсора.</p>
+            <p>В проекте используется локальная папка <code>assets/signs</code> с графическими материалами.</p>
+            <a href="signs.html" class="btn-link">Открыть signs.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 3: Таблицы и Формы (Демонстрация из README) -->
+        <section class="task-card">
+            <h2>Задание 3. Таблицы и Формы (Демонстрация)</h2>
+            
+            <h3>Таблица успеваемости</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Предмет</th>
+                        <th>Оценка</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>CSS</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Форма обратной связи</h3>
+            <form action="#" method="GET">
+                <div style="margin-bottom: 10px;">
+                    <label for="name">Ваше имя:</label><br>
+                    <input type="text" id="name" name="name" required style="padding: 5px; width: 300px;">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email" required style="padding: 5px; width: 300px;">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label for="message">Сообщение:</label><br>
+                    <textarea id="message" name="message" rows="4" style="padding: 5px; width: 300px;"></textarea>
+                </div>
+                <input type="submit" value="Отправить" class="btn-link" style="border: none; cursor: pointer;">
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Блок 4: ToDo List (Задание 4) -->
+        <section class="task-card">
+            <h2>Задание 4. Список дел ToDo</h2>
+            <p>Интерактивный список задач, созданный с использованием HTML, CSS и JavaScript. 
+            В отдельном файле добавлены SVG-иконки, фон-изображение и стилизация элементов.</p>
+            <a href="todo_list.html" class="btn-link">Открыть todo_list.html</a>
+        </section>
+
+        <hr>
+
+        <!-- Блок 5: 404 -->
+        <section class="task-card">
+            <h2>Задание 5. Страница 404</h2>
+            <p>Страница ошибки, которая появляется при переходе на несуществующий адрес. 
+            Содержит фоновую графику, информационное сообщение и кнопки возврата к навигации.</p>
+            <a href="404.html" class="btn-link" style="background-color: #e74c3c;">Проверить страницу 404</a>
+        </section>
+
+    </main>
+
+</body>
+</html>
