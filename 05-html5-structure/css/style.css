@@ -1,0 +1,416 @@
+/* =========================================
+   БАЗОВЫЕ НАСТРОЙКИ
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================
+   ШАПКА (HEADER)
+   ========================================= */
+.site-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 40px !important;
+    width: auto !important;
+    max-width: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    line-height: 1.2;
+    max-width: 120px;
+    text-align: left;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.main-nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+.main-nav a.active {
+    color: #0056b3;
+    border-bottom: 2px solid #0056b3;
+}
+
+.btn-search {
+    background: #f0f4f8;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ========================================= */
+.main-content {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* =========================================
+   БАННЕР ВАКАНСИИ (HERO) - ИСПРАВЛЕННЫЙ БЛОК
+   ========================================= */
+.vacancy-hero {
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    overflow: hidden; /* Важно: обрезает картинку по краям карточки */
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    height: 400px; /* Задаем жесткую высоту всему баннеру */
+}
+
+.hero-info {
+    padding: 40px;
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрируем текст по вертикали */
+}
+
+.badge {
+    display: inline-block;
+    background: #e6f0fa;
+    color: #0056b3;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    align-self: flex-start;
+}
+
+.hero-info h1 {
+    font-size: 36px;
+    color: #111;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #444;
+}
+
+/* Блок с картинкой ноутбука - ИСПРАВЛЕНИЕ */
+.hero-image {
+    flex: 1; /* Занимает оставшееся место */
+    overflow: hidden; /* Обрезает лишнее */
+    position: relative;
+    height: 100%; /* Занимает всю высоту баннера */
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Картинка заполняет блок, обрезаясь по краям */
+    object-position: center; /* Центрируем картинку */
+    display: block;
+}
+
+/* =========================================
+   БЛОКИ КОНТЕНТА (ЛЕВАЯ КОЛОНКА)
+   ========================================= */
+.block {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.block h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.block ul {
+    list-style: none;
+}
+
+.block ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+.block ul li::before {
+    content: '•';
+    color: #0056b3;
+    font-size: 24px;
+    position: absolute;
+    left: 0;
+    top: -6px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+.stat-item {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+}
+
+.stat-item strong {
+    font-size: 22px;
+    color: #0056b3;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   САЙДБАР (ПРАВАЯ КОЛОНКА)
+   ========================================= */
+.sidebar-block {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.sidebar-block h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.info-list {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.info-list li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.skill-tags span {
+    background: #e6f0fa;
+    color: #0056b3;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-primary, .btn-secondary {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: background 0.3s;
+}
+
+.btn-primary {
+    background: #0056b3;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #004494;
+}
+
+.btn-secondary {
+    background: #f5f7fa;
+    color: #0056b3;
+    border: 1px solid #0056b3;
+}
+
+.btn-secondary:hover {
+    background: #e6f0fa;
+}
+
+.office-img {
+    border-radius: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.sidebar-block ol {
+    padding-left: 20px;
+    color: #444;
+}
+
+.sidebar-block ol li {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* =========================================
+   ПОДВАЛ (FOOTER)
+   ========================================= */
+.site-footer {
+    background: #1a202c;
+    color: #a0aec0;
+    padding: 50px 0 20px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.footer-col a, .footer-col p {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.site-footer .brand img {
+    height: 30px !important;
+    width: auto !important;
+    margin-bottom: 15px;
+    filter: brightness(0) invert(1);
+}
+
+.socials {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.socials a {
+    background: #2d3748;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #718096;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 20px;
+    border-top: 1px solid #2d3748;
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    color: #718096;
+}

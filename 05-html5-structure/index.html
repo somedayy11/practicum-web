@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансия: Frontend-разработчик - TEXHNOBIA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo.svg" alt="Логотип TEXHNOBIA">
+                <span>Технологии. Люди. Будущее.</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Главная</a>
+                <a href="#" class="active">Вакансии</a>
+                <a href="#">О компании</a>
+                <a href="#">Команда</a>
+                <a href="#">Контакты</a>
+            </nav>
+            <button class="btn-search">🔍</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- БЛОК 1: БАННЕР ВАКАНСИИ (HERO) - ИСПРАВЛЕННЫЙ -->
+        <section class="vacancy-hero" style="display: flex; height: 450px; overflow: hidden; background: #fff; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            
+            <div class="hero-info" style="flex: 1.2; padding: 40px; display: flex; flex-direction: column; justify-content: center;">
+                <span class="badge" style="align-self: flex-start; background: #e6f0fa; color: #0056b3; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-bottom: 15px;">ВАКАНСИЯ</span>
+                <h1 style="font-size: 36px; color: #111; margin-bottom: 15px; line-height: 1.2;">Frontend-разработчик</h1>
+                <p class="subtitle" style="font-size: 16px; color: #555; margin-bottom: 25px;">Создавай современные веб-приложения вместе с нами и делай технологии ближе к людям!</p>
+                
+                <div class="hero-tags" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span class="tag" style="background: #f0f0f0; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #444;">от 180 000 ₽</span>
+                    <span class="tag" style="background: #f0f0f0; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #444;">Москва / гибрид</span>
+                    <span class="tag" style="background: #f0f0f0; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #444;">Полный день</span>
+                    <span class="tag" style="background: #f0f0f0; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #444;">20 мая 2025</span>
+                </div>
+            </div>
+
+            <!-- ЖЕСТКИЕ СТИЛИ ДЛЯ КАРТИНКИ -->
+            <div class="hero-image" style="flex: 1; height: 100%; position: relative; overflow: hidden;">
+                <img src="img/hero-laptop.png" alt="Рабочее место" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
+            </div>
+        </section>
+
+        <!-- Основной контент и Сайдбар -->
+        <div class="layout-grid">
+            
+            <!-- ЛЕВАЯ КОЛОНКА (Main) -->
+            <div class="left-column">
+                
+                <section class="block">
+                    <h2>О компании</h2>
+                    <p>TEXHNOBIA — IT-компания, создающая современные цифровые решения для бизнеса и людей. Мы разрабатываем веб-сервисы, мобильные приложения и облачные платформы, которыми пользуются миллионы людей. Наша цель — делать технологии простыми, удобными и полезными.</p>
+                    <div class="stats">
+                        <div class="stat-item"><strong>5+ лет</strong><br>на рынке</div>
+                        <div class="stat-item"><strong>200+</strong><br>сотрудников</div>
+                        <div class="stat-item"><strong>10+</strong><br>успешных проектов</div>
+                        <div class="stat-item"><strong>Клиенты</strong><br>по всему миру</div>
+                    </div>
+                </section>
+
+                <section class="block">
+                    <h2>Задачи</h2>
+                    <ul>
+                        <li>Разработка и поддержка веб-интерфейсов на React.</li>
+                        <li>Реализация новых функций и улучшение существующего функционала.</li>
+                        <li>Участие в проектировании архитектуры фронтенда.</li>
+                        <li>Взаимодействие с дизайнерами, бэкенд-разработчиками и тестировщиками.</li>
+                    </ul>
+                </section>
+
+                <section class="block">
+                    <h2>Требования</h2>
+                    <ul>
+                        <li>Опыт разработки на JavaScript от 2 лет.</li>
+                        <li>Уверенное знание HTML5, CSS3.</li>
+                        <li>Опыт работы с React.</li>
+                        <li>Понимание принципов адаптивной верстки.</li>
+                        <li>Умение работать в Git.</li>
+                    </ul>
+                </section>
+
+                <section class="block">
+                    <h2>Мы предлагаем</h2>
+                    <ul>
+                        <li>Конкурентную заработную плату.</li>
+                        <li>Гибридный формат работы.</li>
+                        <li>ДМС и поддержку здоровья.</li>
+                        <li>Обучение, конференции и книги.</li>
+                        <li>Дружную команду и интересные проекты.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА (Aside) -->
+            <aside class="right-column">
+                
+                <div class="sidebar-block">
+                    <h3>Краткая информация</h3>
+                    <ul class="info-list">
+                        <li>🏢 Зарплата: <strong>от 180 000 ₽</strong></li>
+                        <li>📍 Локация: <strong>Москва / гибрид</strong></li>
+                        <li>💼 Формат работы: <strong>Полный день</strong></li>
+                        <li>⏳ Опыт: <strong>От 2 лет</strong></li>
+                        <li>📅 Дата публикации: <strong>20 мая 2025</strong></li>
+                    </ul>
+                    <div class="skills">
+                        <h4>Ключевые навыки</h4>
+                        <div class="skill-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>React</span>
+                            <span>TypeScript</span>
+                            <span>Git</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Откликнуться на вакансию →</button>
+                    <a href="#" class="btn-secondary">💾 Добавить в избранное</a>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3>Команда и офис</h3>
+                    <img src="img/office.jpg" alt="Офис компании" class="office-img">
+                    <p>Уютный офис в центре Москвы, гибкий график и сильная команда профессионалов.</p>
+                    <button class="btn-secondary">Посмотреть нашу команду →</button>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3>Будет плюсом</h3>
+                    <ul>
+                        <li>Знание TypeScript.</li>
+                        <li>Опыт работы с Next.js.</li>
+                        <li>Понимание основ UX/UI.</li>
+                        <li>Опыт оптимизации производительности.</li>
+                        <li>Участие в open-source проектах.</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3>Этапы отбора</h3>
+                    <ol>
+                        <li>Ознакомление с вакансией</li>
+                        <li>Техническое интервью</li>
+                        <li>Знакомство с командой</li>
+                        <li>Предложение о работе</li>
+                        <li>Оформление</li>
+                    </ol>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <img src="img/logo.svg" alt="TEXHNOBIA">
+                <p>Технологии. Люди. Будущее.</p>
+                <div class="socials">
+                    <a href="#">VK</a> <a href="#">TG</a> <a href="#">YT</a> <a href="#">IN</a>
+                </div>
+                <p class="copyright">© 2025 TEXHNOBIA. Все права защищены.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Разделы</h4>
+                <a href="#">Главная</a>
+                <a href="#">Вакансии</a>
+                <a href="#">О компании</a>
+                <a href="#">Команда</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-col">
+                <h4>Для соискателей</h4>
+                <a href="#">Как у нас все устроено</a>
+                <a href="#">Вопросы и ответы</a>
+                <a href="#">Стажировка</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>Москва, ул. Технологий, д. 10</p>
+                <p>+7 (495) 123-45-67</p>
+                <p>hr@texhnobia.ru</p>
+                <p>Пн-Пт: 10:00 – 19:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <a href="#">Карта сайта</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Пользовательское соглашение</a>
+        </div>
+    </footer>
+
+</body>
+</html>
