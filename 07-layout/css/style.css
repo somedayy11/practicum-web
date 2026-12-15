@@ -94,11 +94,18 @@ a {
    ШАПКА
    ========================================= */
 .site-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
     background: var(--white);
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
     z-index: 100;
+}
+
+.site-header .container {
+    padding: 0;
 }
 
 .header-inner {
@@ -360,9 +367,15 @@ a {
    ПОДВАЛ
    ========================================= */
 .site-footer {
+    max-width: 1200px;
+    margin: 0 auto;
     background: #1a202c;
     color: #a0aec0;
-    padding: 30px 0;
+    padding: 30px 20px;
+}
+
+.site-footer .container {
+    padding: 0;
 }
 
 .footer-inner {
