@@ -1,6 +1,6 @@
 # Практическая работа 8. Создание веб-интерфейса с использованием Bootstrap
 
-https://somedayy11.github.io/practicum-web/08%20-%20bootstarp/
+https://somedayy11.github.io/practicum-web/08-bootstrap/
 
 **Вариант 11. Панель аналитики социальных сетей**
 
