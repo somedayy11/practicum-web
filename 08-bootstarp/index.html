@@ -3,657 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialPro — Панель аналитики социальных сетей</title>
-
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Собственные стили -->
+    <title>NewsPoint — Главное сегодня</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ================= ВЕРХНЯЯ ПАНЕЛЬ ================= -->
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-2 shadow-sm">
-    <div class="container-fluid px-3 px-lg-4">
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <span class="logo-title">NewsPoint</span>
+                    <span class="logo-sub">Главное сегодня</span>
+                </a>
 
-        <!-- Кнопка мобильного меню -->
-        <button class="navbar-toggler border-0 me-2" type="button"
-                data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
-                aria-label="Открыть меню">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск новостей...">
+                    <button type="button" class="btn-search" aria-label="Поиск">🔍</button>
+                </div>
 
-        <!-- Логотип -->
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 me-3" href="#">
-            <span class="brand-mark d-inline-flex align-items-center justify-content-center rounded-3 p-2">
-                <i class="bi bi-hexagon-fill fs-5"></i>
-            </span>
-            <span>SocialPro</span>
-        </a>
+                <div class="header-actions">
+                    <a href="#" class="login-link">👤 Войти</a>
+                    <a href="#subscribe" class="btn-primary">Подписаться</a>
+                    
+                    <div class="view-toggle" title="Переключить вид">
+                        <button type="button" id="btn-desktop" class="active" onclick="setView('desktop')">🖥</button>
+                        <button type="button" id="btn-mobile" onclick="setView('mobile')">📱</button>
+                    </div>
 
-        <!-- Поиск -->
-        <form class="d-none d-md-flex flex-grow-1 mx-lg-4 search-form" role="search">
-            <div class="input-group input-group-sm bg-light rounded-pill overflow-hidden border">
-                <span class="input-group-text bg-transparent border-0 text-secondary pe-1">
-                    <i class="bi bi-search"></i>
-                </span>
-                <input class="form-control bg-transparent border-0 shadow-none"
-                       type="search"
-                       placeholder="Поиск по постам, авторам, метрикам..."
-                       aria-label="Поиск">
-            </div>
-        </form>
-
-        <!-- Правая часть: период, уведомления, профиль -->
-        <div class="d-flex align-items-center gap-2 ms-auto">
-
-            <!-- Dropdown периода -->
-            <div class="dropdown d-none d-sm-block">
-                <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1"
-                        type="button" data-bs-toggle="dropdown" id="periodDropdownBtn">
-                    <i class="bi bi-calendar3"></i>
-                    <span id="periodLabel">1 апр 2024 — 20 апр 2024</span>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="periodMenu">
-                    <li><a class="dropdown-item active" href="#" data-period="1 апр 2024 — 20 апр 2024">Последние 20 дней (апр 2024)</a></li>
-                    <li><a class="dropdown-item" href="#" data-period="14 апр 2024 — 20 апр 2024">Последние 7 дней</a></li>
-                    <li><a class="dropdown-item" href="#" data-period="22 мар 2024 — 20 апр 2024">Последние 30 дней</a></li>
-                    <li><a class="dropdown-item" href="#" data-period="1 янв 2024 — 31 мар 2024">Прошлый квартал</a></li>
-                </ul>
+                    <button type="button" class="burger-btn" onclick="toggleMenu()" aria-label="Меню">☰</button>
+                </div>
             </div>
 
-            <!-- Уведомления -->
-            <button class="btn btn-sm btn-light position-relative rounded-circle p-2" title="Уведомления">
-                <i class="bi bi-bell fs-6"></i>
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notif-badge">3</span>
-            </button>
-
-            <!-- Профиль -->
-            <div class="dropdown">
-                <button class="btn btn-sm btn-light d-flex align-items-center gap-2 rounded-pill pe-2 ps-1"
-                        type="button" data-bs-toggle="dropdown">
-                    <img src="https://ui-avatars.com/api/?name=Kuklin+Gleb&background=4f46e5&color=fff&size=32"
-                         alt="Куклин Глеб" class="rounded-circle" width="28" height="28">
-                    <span class="d-none d-lg-inline fw-medium">Куклин Глеб</span>
-                    <i class="bi bi-chevron-down small text-secondary"></i>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                    <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Профиль</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Настройки</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Выйти</a></li>
-                </ul>
+            <div class="header-bottom" id="header-nav">
+                <nav class="main-nav">
+                    <a href="#" class="active">Главная</a>
+                    <a href="#">Политика</a>
+                    <a href="#">Экономика</a>
+                    <a href="#">Технологии</a>
+                    <a href="#">Общество</a>
+                    <a href="#">Культура</a>
+                    <a href="#">Спорт</a>
+                    <a href="#">Наука</a>
+                </nav>
+                <a href="#" class="live-badge">● Прямой эфир</a>
             </div>
         </div>
-    </div>
-</nav>
+    </header>
 
-<!-- ================= ОСНОВНОЙ КОНТЕЙНЕР ================= -->
-<div class="container-fluid px-3 px-lg-4 py-3 py-lg-4">
-    <div class="row g-4">
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="container">
 
-        <!-- ========== БОКОВОЕ МЕНЮ (десктоп) ========== -->
-        <aside class="col-lg-2 d-none d-lg-block">
-            <div class="sidebar sidebar-sticky">
-                <div class="list-group list-group-flush gap-1 bg-transparent">
-                    <a href="#" class="nav-link active d-flex align-items-center gap-2"><i class="bi bi-grid-1x2-fill"></i> Панель аналитики</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-people"></i> Публикации</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-bar-chart-line"></i> Аудитория</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-chat-left-text"></i> Комментарии</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-calendar-event"></i> Календарь</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-gear"></i> Настройки</a>
-                </div>
-
-                <!-- AI-инсайты -->
-                <div class="card ai-card text-white mt-4 p-3">
-                    <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-stars fs-5"></i>
-                        <span class="fw-semibold">AI-инсайты</span>
+        <!-- ГЕРОЙ-СЕКЦИЯ (2 колонки) + ПОПУЛЯРНОЕ (1 колонка) -->
+        <section class="hero-section">
+            <article class="main-news">
+                <img src="img/main-news.jpg" alt="Новые возможности для развития городов">
+                <div class="main-news-overlay">
+                    <span class="badge-main">ГЛАВНАЯ НОВОСТЬ</span>
+                    <h1>Новые возможности для развития городов</h1>
+                    <p>Правительство представило программу устойчивого развития городов до 2030 года. В фокусе — комфортная среда, транспорт и новые рабочие места.</p>
+                    <div class="main-news-meta">
+                        <span>12 апреля 2025</span>
+                        <span>🕒 3 мин чтения</span>
                     </div>
-                    <p class="small mb-2 opacity-75">Вовлечённость выросла на 8.2% благодаря Reels.</p>
-                    <button class="btn btn-sm btn-light text-primary fw-medium w-100">Открыть отчёт</button>
+                </div>
+            </article>
+
+            <aside class="sidebar">
+                <h2>Популярное</h2>
+                <ol class="popular-list">
+                    <li>
+                        <span class="num">1</span>
+                        <div>
+                            <a href="#">Цены на жильё в крупных городах начали снижаться</a>
+                            <span class="date">12 апреля 2025</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">2</span>
+                        <div>
+                            <a href="#">Новый ИИ поможет врачам ставить диагнозы</a>
+                            <span class="date">11 апреля 2025</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">3</span>
+                        <div>
+                            <a href="#">Сборная России одержала яркую победу</a>
+                            <span class="date">11 апреля 2025</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">4</span>
+                        <div>
+                            <a href="#">В музее открылась выставка современного искусства</a>
+                            <span class="date">10 апреля 2025</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">5</span>
+                        <div>
+                            <a href="#">Учёные обнаружили новую экзопланету</a>
+                            <span class="date">10 апреля 2025</span>
+                        </div>
+                    </li>
+                </ol>
+            </aside>
+        </section>
+
+        <!-- ЛЕНТА НОВОСТЕЙ (Grid 3 колонки) -->
+        <section class="news-feed">
+            <div class="section-header">
+                <h2>Лента новостей</h2>
+                <a href="#" class="section-link">Все новости →</a>
+            </div>
+
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="img/news1.jpg" alt="Высокоскоростные поезда">
+                    <div class="news-card-body">
+                        <span class="category-tag">ТЕХНОЛОГИИ</span>
+                        <h3><a href="#">В России запустили новое поколение высокоскоростных поездов</a></h3>
+                        <p class="news-desc">Первые составы уже вышли на маршруты между столицами.</p>
+                        <div class="card-meta">
+                            <span>12 апреля 2025</span>
+                            <span>🕒 2 мин</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="img/news2.jpg" alt="Зелёная энергетика">
+                    <div class="news-card-body">
+                        <span class="category-tag">ЭКОНОМИКА</span>
+                        <h3><a href="#">Инвестиции в зелёную энергетику выросли на 20%</a></h3>
+                        <p class="news-desc">Эксперты отмечают устойчивый рост интереса к возобновляемым источникам энергии.</p>
+                        <div class="card-meta">
+                            <span>12 апреля 2025</span>
+                            <span>🕒 3 мин</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="img/news3.jpg" alt="Выставка Мир в цвете">
+                    <div class="news-card-body">
+                        <span class="category-tag">КУЛЬТУРА</span>
+                        <h3><a href="#">В столице открылась выставка «Мир в цвете»</a></h3>
+                        <p class="news-desc">Более 100 работ современных художников из разных стран.</p>
+                        <div class="card-meta">
+                            <span>12 апреля 2025</span>
+                            <span>🕒 3 мин</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- АКТУАЛЬНЫЕ ТЕМЫ (Flexbox) -->
+        <section class="topics-section">
+            <h2>Актуальные темы</h2>
+            <div class="topics-list">
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">🌍</span>
+                    <span>В мире</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">🇷🇺</span>
+                    <span>Россия</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">💻</span>
+                    <span>Технологии</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">📈</span>
+                    <span>Экономика</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">👥</span>
+                    <span>Общество</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">🎭</span>
+                    <span>Культура</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">⚽</span>
+                    <span>Спорт</span>
+                </a>
+                <a href="#" class="topic-item">
+                    <span class="topic-icon">🔬</span>
+                    <span>Наука</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- БАННЕР ПОДПИСКИ (Flexbox) -->
+        <section class="subscribe" id="subscribe">
+            <div class="subscribe-info">
+                <h2>Будьте в курсе главного</h2>
+                <p>Подпишитесь на нашу рассылку и получайте важные новости каждое утро</p>
+            </div>
+            <div class="subscribe-action">
+                <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Вы успешно подписались!');">
+                    <input type="email" placeholder="Ваш e-mail" required>
+                    <button type="submit" class="btn-subscribe">Подписаться</button>
+                </form>
+                <span class="subscribe-note">Никакого спама. Только важные новости.</span>
+            </div>
+        </section>
+
+        <!-- СПЕЦПРОЕКТЫ (Grid 4 колонки) -->
+        <section class="specials-section">
+            <div class="section-header">
+                <h2>Спецпроекты</h2>
+                <a href="#" class="section-link">Смотреть все →</a>
+            </div>
+
+            <div class="specials-grid">
+                                <a href="#" class="special-card">
+                    <img src="img/news4.jpg" alt="Города будущего">
+                    <div class="special-body">
+                        <h3>Города будущего</h3>
+                        <p>Как меняются мегаполисы</p>
+                    </div>
+                </a>
+
+                <a href="#" class="special-card">
+                    <img src="img/news1.jpg" alt="Технологии и человек">
+                    <div class="special-body">
+                        <h3>Технологии и человек</h3>
+                        <p>ИИ, наука, инновации</p>
+                    </div>
+                </a>
+
+                <a href="#" class="special-card">
+                    <img src="img/news2.jpg" alt="Зелёная планета">
+                    <div class="special-body">
+                        <h3>Зелёная планета</h3>
+                        <p>Экология и устойчивое развитие</p>
+                    </div>
+                </a>
+
+                <a href="#" class="special-card">
+                    <img src="img/news3.jpg" alt="Люди, которые вдохновляют">
+                    <div class="special-body">
+                        <h3>Люди, которые вдохновляют</h3>
+                        <p>Истории успеха</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ (Flexbox) -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#" class="logo">
+                    <span class="logo-title">NewsPoint</span>
+                    <span class="logo-sub">Главное сегодня</span>
+                </a>
+
+                <nav class="footer-nav">
+                    <a href="#">О проекте</a>
+                    <a href="#">Редакция</a>
+                    <a href="#">Реклама</a>
+                    <a href="#">Контакты</a>
+                </nav>
+
+                <div class="social-links">
+                    <a href="#" aria-label="ВКонтакте">VK</a>
+                    <a href="#" aria-label="Telegram">TG</a>
+                    <a href="#" aria-label="Одноклассники">OK</a>
                 </div>
             </div>
-        </aside>
 
-        <!-- ========== МОБИЛЬНОЕ МЕНЮ (offcanvas) ========== -->
-        <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
-            <div class="offcanvas-header border-bottom">
-                <h5 class="offcanvas-title fw-bold text-primary"><i class="bi bi-hexagon-fill me-2"></i>SocialPro</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-            </div>
-            <div class="offcanvas-body">
-                <div class="list-group list-group-flush gap-1">
-                    <a href="#" class="nav-link active d-flex align-items-center gap-2"><i class="bi bi-grid-1x2-fill"></i> Панель аналитики</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-people"></i> Публикации</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-bar-chart-line"></i> Аудитория</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-chat-left-text"></i> Комментарии</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-calendar-event"></i> Календарь</a>
-                    <a href="#" class="nav-link d-flex align-items-center gap-2"><i class="bi bi-gear"></i> Настройки</a>
+            <div class="footer-bottom">
+                <span>© 2025 NewsPoint. Все права защищены.</span>
+                <div class="footer-legal">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Пользовательское соглашение</a>
                 </div>
             </div>
         </div>
+    </footer>
 
-        <!-- ========== РАБОЧАЯ ОБЛАСТЬ ========== -->
-        <main class="col-12 col-lg-10">
+        <script>
+        function setView(mode) {
+            const btnDesktop = document.getElementById('btn-desktop');
+            const btnMobile = document.getElementById('btn-mobile');
+            const nav = document.getElementById('header-nav');
 
-            <!-- Заголовок + фильтры -->
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                <div>
-                    <h1 class="h4 fw-bold mb-1">Панель аналитики</h1>
-                    <p class="text-secondary mb-0 small">
-                        Данные за период: <strong id="workspacePeriod">1 апреля 2024 — 20 апреля 2024</strong>
-                        <span class="badge bg-success-subtle text-success ms-1">Актуально</span>
-                    </p>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <!-- Dropdown платформы -->
-                    <div class="dropdown">
-                        <button class="btn btn-sm btn-white bg-white border dropdown-toggle"
-                                type="button" data-bs-toggle="dropdown" id="platformDropdownBtn">
-                            <i class="bi bi-globe2 me-1 text-primary"></i>
-                            <span id="platformLabel">Все платформы</span>
-                        </button>
-                        <ul class="dropdown-menu shadow-sm border-0" id="platformMenu">
-                            <li><a class="dropdown-item active" href="#" data-platform="Все платформы">Все платформы</a></li>
-                            <li><a class="dropdown-item" href="#" data-platform="Instagram">Instagram</a></li>
-                            <li><a class="dropdown-item" href="#" data-platform="YouTube">YouTube</a></li>
-                            <li><a class="dropdown-item" href="#" data-platform="TikTok">TikTok</a></li>
-                            <li><a class="dropdown-item" href="#" data-platform="VK">VK</a></li>
-                        </ul>
-                    </div>
+            if (mode === 'mobile') {
+                document.body.classList.add('force-mobile');
+                btnMobile.classList.add('active');
+                btnDesktop.classList.remove('active');
+            } else {
+                document.body.classList.remove('force-mobile');
+                nav.classList.remove('open');
+                btnDesktop.classList.add('active');
+                btnMobile.classList.remove('active');
+            }
+        }
 
-                    <!-- Dropdown периода (в рабочей области) -->
-                    <div class="dropdown">
-                        <button class="btn btn-sm btn-white bg-white border dropdown-toggle"
-                                type="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-calendar-range me-1 text-primary"></i>
-                            <span id="workspacePeriodBtn">1–20 апр 2024</span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="workspacePeriodMenu">
-                            <li><a class="dropdown-item active" href="#" data-period-btn="1–20 апр 2024">1–20 апр 2024</a></li>
-                            <li><a class="dropdown-item" href="#" data-period-btn="14–20 апр 2024">Последние 7 дней</a></li>
-                            <li><a class="dropdown-item" href="#" data-period-btn="22 мар – 20 апр 2024">Последние 30 дней</a></li>
-                        </ul>
-                    </div>
+        function toggleMenu() {
+            document.getElementById('header-nav').classList.toggle('open');
+        }
+    </script>
 
-                    <button class="btn btn-sm btn-primary">
-                        <i class="bi bi-download me-1"></i> Экспорт
-                    </button>
-                </div>
-            </div>
 
-            <!-- ========== РЯД 1: KPI ========== -->
-            <div class="row g-3 mb-4">
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card h-100 p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="text-secondary small d-block mb-1">Подписчики</span>
-                                <h3 class="fw-bold mb-1">12 480</h3>
-                                <span class="badge bg-success-subtle text-success"><i class="bi bi-arrow-up-right"></i> +8.5%</span>
-                            </div>
-                            <div class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-people-fill"></i></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card h-100 p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="text-secondary small d-block mb-1">Охват</span>
-                                <h3 class="fw-bold mb-1">86 320</h3>
-                                <span class="badge bg-success-subtle text-success"><i class="bi bi-arrow-up-right"></i> +12.4%</span>
-                            </div>
-                            <div class="kpi-icon bg-info bg-opacity-10 text-info"><i class="bi bi-eye-fill"></i></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card h-100 p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="text-secondary small d-block mb-1">Вовлечённость</span>
-                                <h3 class="fw-bold mb-1">4 290</h3>
-                                <span class="badge bg-danger-subtle text-danger"><i class="bi bi-arrow-down-right"></i> -1.2%</span>
-                            </div>
-                            <div class="kpi-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-heart-fill"></i></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card h-100 p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <span class="text-secondary small d-block mb-1">Публикации</span>
-                                <h3 class="fw-bold mb-1">320</h3>
-                                <span class="badge bg-success-subtle text-success"><i class="bi bi-arrow-up-right"></i> +15.0%</span>
-                            </div>
-                            <div class="kpi-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-file-earmark-text-fill"></i></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== РЯД 2: ГРАФИК + ПЛОЩАДКИ ========== -->
-            <div class="row g-4 mb-4">
-                <div class="col-12 col-xl-8">
-                    <div class="card h-100 p-3 p-md-4">
-                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
-                            <h2 class="h6 fw-bold mb-0">Динамика аудитории</h2>
-                            <div class="d-flex align-items-center gap-3 small">
-                                <span class="d-flex align-items-center gap-1"><span class="legend-dot bg-primary"></span> Подписчики</span>
-                                <span class="d-flex align-items-center gap-1"><span class="legend-dot" style="background:#c7d2fe;"></span> Прирост</span>
-                                <span class="badge bg-light text-secondary border">Последние 20 дней</span>
-                            </div>
-                        </div>
-
-                        <!-- CSS-макет графика -->
-                        <div class="chart-box">
-                            <div class="chart-y-labels">
-                                <span>15K</span><span>10K</span><span>5K</span><span>0</span>
-                            </div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 45%"></div><div class="bar-secondary" style="height: 30%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 52%"></div><div class="bar-secondary" style="height: 34%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 48%"></div><div class="bar-secondary" style="height: 38%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 60%"></div><div class="bar-secondary" style="height: 42%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 65%"></div><div class="bar-secondary" style="height: 48%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 72%"></div><div class="bar-secondary" style="height: 50%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 68%"></div><div class="bar-secondary" style="height: 55%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 78%"></div><div class="bar-secondary" style="height: 60%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 85%"></div><div class="bar-secondary" style="height: 62%"></div></div>
-                            <div class="chart-bar-group"><div class="bar-primary" style="height: 92%"></div><div class="bar-secondary" style="height: 70%"></div></div>
-                        </div>
-                        <div class="chart-x-labels">
-                            <span>1 апр</span><span>5 апр</span><span>10 апр</span><span>15 апр</span><span>20 апр</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-xl-4">
-                    <div class="card h-100 p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h2 class="h6 fw-bold mb-0">Популярные площадки</h2>
-                            <span class="badge bg-primary-subtle text-primary">Охват</span>
-                        </div>
-
-                        <div class="list-group list-group-flush gap-3">
-                            <!-- Instagram -->
-                            <div class="list-group-item px-0 py-1 border-0">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="platform-icon platform-ig">IG</span>
-                                        <div>
-                                            <div class="fw-semibold">Instagram</div>
-                                            <div class="text-secondary platform-sub">42 500 охват</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge bg-success-subtle text-success">+10.2%</span>
-                                </div>
-                                <div class="progress progress-thin">
-                                    <div class="progress-bar progress-ig" style="width: 85%;"></div>
-                                </div>
-                            </div>
-
-                            <!-- YouTube -->
-                            <div class="list-group-item px-0 py-1 border-0">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="platform-icon bg-danger"><i class="bi bi-youtube"></i></span>
-                                        <div>
-                                            <div class="fw-semibold">YouTube</div>
-                                            <div class="text-secondary platform-sub">24 100 охват</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge bg-success-subtle text-success">+6.8%</span>
-                                </div>
-                                <div class="progress progress-thin">
-                                    <div class="progress-bar bg-danger" style="width: 65%;"></div>
-                                </div>
-                            </div>
-
-                            <!-- TikTok -->
-                            <div class="list-group-item px-0 py-1 border-0">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="platform-icon bg-dark"><i class="bi bi-tiktok"></i></span>
-                                        <div>
-                                            <div class="fw-semibold">TikTok</div>
-                                            <div class="text-secondary platform-sub">18 900 охват</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge bg-success-subtle text-success">+14.5%</span>
-                                </div>
-                                <div class="progress progress-thin">
-                                    <div class="progress-bar bg-dark" style="width: 50%;"></div>
-                                </div>
-                            </div>
-
-                            <!-- VK -->
-                            <div class="list-group-item px-0 py-1 border-0">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="platform-icon bg-primary">VK</span>
-                                        <div>
-                                            <div class="fw-semibold">VKontakte</div>
-                                            <div class="text-secondary platform-sub">6 500 охват</div>
-                                        </div>
-                                    </div>
-                                    <span class="badge bg-secondary-subtle text-secondary">+2.1%</span>
-                                </div>
-                                <div class="progress progress-thin">
-                                    <div class="progress-bar bg-primary" style="width: 25%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== РЯД 3: ПУБЛИКАЦИИ + КАЛЕНДАРЬ + КОММЕНТАРИИ + ТРАФИК ========== -->
-            <div class="row g-4">
-
-                <!-- Левая колонка -->
-                <div class="col-12 col-xl-7 d-flex flex-column gap-4">
-
-                    <!-- Топ публикаций (вкладки) -->
-                    <div class="card p-3 p-md-4">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <h2 class="h6 fw-bold mb-0">Популярные публикации</h2>
-                            <ul class="nav nav-pills nav-pills-sm" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabByViews" type="button" role="tab">По просмотрам</button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabByLikes" type="button" role="tab">По лайкам</button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabByComments" type="button" role="tab">По комментариям</button>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="tab-content">
-                            <!-- По просмотрам -->
-                            <div class="tab-pane fade show active" id="tabByViews" role="tabpanel">
-                                <div class="d-flex flex-column gap-3">
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                                <span class="fw-semibold text-truncate">5 трендов дизайна на 2024</span>
-                                                <span class="badge bg-success-subtle text-success">Опубликовано</span>
-                                            </div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-eye me-1"></i>4 120</span>
-                                                <span><i class="bi bi-heart me-1"></i>340</span>
-                                                <span><i class="bi bi-chat me-1"></i>28</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">Instagram</span>
-                                    </div>
-
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                                <span class="fw-semibold text-truncate">Как увеличить охваты в Reels</span>
-                                                <span class="badge bg-success-subtle text-success">Опубликовано</span>
-                                            </div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-eye me-1"></i>8 540</span>
-                                                <span><i class="bi bi-heart me-1"></i>612</span>
-                                                <span><i class="bi bi-chat me-1"></i>45</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">TikTok</span>
-                                    </div>
-
-                                    <div class="d-flex gap-3 align-items-center">
-                                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                                <span class="fw-semibold text-truncate">Кейс: рост подписчиков x2 за месяц</span>
-                                                <span class="badge bg-warning-subtle text-warning">Запланировано</span>
-                                            </div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-eye me-1"></i>1 980</span>
-                                                <span><i class="bi bi-heart me-1"></i>120</span>
-                                                <span><i class="bi bi-chat me-1"></i>14</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">YouTube</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- По лайкам -->
-                            <div class="tab-pane fade" id="tabByLikes" role="tabpanel">
-                                <div class="d-flex flex-column gap-3">
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">Как увеличить охваты в Reels</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-heart me-1"></i>612</span>
-                                                <span><i class="bi bi-eye me-1"></i>8 540</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">TikTok</span>
-                                    </div>
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">5 трендов дизайна на 2024</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-heart me-1"></i>340</span>
-                                                <span><i class="bi bi-eye me-1"></i>4 120</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">Instagram</span>
-                                    </div>
-                                    <div class="d-flex gap-3 align-items-center">
-                                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">Кейс: рост подписчиков x2 за месяц</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-heart me-1"></i>120</span>
-                                                <span><i class="bi bi-eye me-1"></i>1 980</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">YouTube</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- По комментариям -->
-                            <div class="tab-pane fade" id="tabByComments" role="tabpanel">
-                                <div class="d-flex flex-column gap-3">
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">Как увеличить охваты в Reels</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-chat me-1"></i>45</span>
-                                                <span><i class="bi bi-eye me-1"></i>8 540</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">TikTok</span>
-                                    </div>
-                                    <div class="d-flex gap-3 align-items-center border-bottom pb-3">
-                                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">5 трендов дизайна на 2024</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-chat me-1"></i>28</span>
-                                                <span><i class="bi bi-eye me-1"></i>4 120</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">Instagram</span>
-                                    </div>
-                                    <div class="d-flex gap-3 align-items-center">
-                                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=120&q=80"
-                                             alt="Пост" class="pub-thumb">
-                                        <div class="flex-grow-1 min-w-0">
-                                            <div class="fw-semibold text-truncate mb-1">Кейс: рост подписчиков x2 за месяц</div>
-                                            <div class="text-secondary small d-flex flex-wrap gap-3">
-                                                <span><i class="bi bi-chat me-1"></i>14</span>
-                                                <span><i class="bi bi-eye me-1"></i>1 980</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-light text-dark border d-none d-sm-inline">YouTube</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Последние комментарии -->
-                    <div class="card p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h2 class="h6 fw-bold mb-0">Последние комментарии</h2>
-                            <span class="badge bg-primary-subtle text-primary">12 новых</span>
-                        </div>
-
-                        <div class="list-group list-group-flush">
-                            <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-start gap-2">
-                                <div class="d-flex gap-2">
-                                    <img src="https://ui-avatars.com/api/?name=Alex+Ivanov&background=e0e7ff&color=4f46e5"
-                                         class="rounded-circle" width="34" height="34" alt="Аватар">
-                                    <div>
-                                        <div class="fw-semibold small">Алексей Иванов
-                                            <span class="text-secondary fw-normal">· 15 мин назад</span>
-                                        </div>
-                                        <div class="text-secondary small">Отличный разбор трендов, спасибо! 🔥</div>
-                                    </div>
-                                </div>
-                                <button class="btn btn-sm btn-outline-primary py-0 px-2 btn-reply">Ответить</button>
-                            </div>
-
-                            <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-start gap-2">
-                                <div class="d-flex gap-2">
-                                    <img src="https://ui-avatars.com/api/?name=Maria+Petrova&background=fce7f3&color=be185d"
-                                         class="rounded-circle" width="34" height="34" alt="Аватар">
-                                    <div>
-                                        <div class="fw-semibold small">Мария Петрова
-                                            <span class="text-secondary fw-normal">· 1 час назад</span>
-                                        </div>
-                                        <div class="text-secondary small">А будут шаблоны для Reels в следующем посте?</div>
-                                    </div>
-                                </div>
-                                <button class="btn btn-sm btn-outline-primary py-0 px-2 btn-reply">Ответить</button>
-                            </div>
-
-                            <div class="list-group-item px-0 py-2 d-flex justify-content-between align-items-start gap-2">
-                                <div class="d-flex gap-2">
-                                    <img src="https://ui-avatars.com/api/?name=Igor+Sokolov&background=dcfce7&color=15803d"
-                                         class="rounded-circle" width="34" height="34" alt="Аватар">
-                                    <div>
-                                        <div class="fw-semibold small">Игорь Соколов
-                                            <span class="text-secondary fw-normal">· 3 часа назад</span>
-                                        </div>
-                                        <div class="text-secondary small">Кейс очень полезный, уже применил у себя!</div>
-                                    </div>
-                                </div>
-                                <button class="btn btn-sm btn-outline-primary py-0 px-2 btn-reply">Ответить</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Правая колонка: Календарь + Источники трафика -->
-                <div class="col-12 col-xl-5 d-flex flex-column gap-4">
-
-                    <!-- Календарь публикаций -->
-                    <div class="card p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h2 class="h6 fw-bold mb-0">Календарь публикаций</h2>
-                            <span class="badge bg-light text-dark border">Апрель 2024</span>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-sm align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Дата</th>
-                                        <th>Материал</th>
-                                        <th>Статус</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="text-nowrap fw-medium">22 апр</td>
-                                        <td>Гайд по контенту</td>
-                                        <td><span class="badge bg-info-subtle text-info">Запланировано</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-nowrap fw-medium">25 апр</td>
-                                        <td>Reels: закулисье</td>
-                                        <td><span class="badge bg-info-subtle text-info">Запланировано</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-nowrap fw-medium">28 апр</td>
-                                        <td>Дайджест месяца</td>
-                                        <td><span class="badge bg-warning-subtle text-warning">Черновик</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Источники трафика (круговая диаграмма CSS) -->
-                    <div class="card p-3 p-md-4">
-                        <h2 class="h6 fw-bold mb-3">Источники трафика</h2>
-                        <div class="d-flex flex-column flex-sm-row align-items-center gap-4">
-                            <div class="donut-chart">
-                                <div class="donut-hole">
-                                    <span class="fs-5">86K</span>
-                                    <span class="text-secondary fw-normal donut-sub">всего</span>
-                                </div>
-                            </div>
-                            <div class="w-100 d-flex flex-column gap-2">
-                                <div class="d-flex justify-content-between align-items-center small">
-                                    <span class="d-flex align-items-center gap-2"><span class="legend-dot" style="background:#4f46e5;"></span> Поиск</span>
-                                    <span class="fw-semibold">42%</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center small">
-                                    <span class="d-flex align-items-center gap-2"><span class="legend-dot" style="background:#8b5cf6;"></span> Рекомендации</span>
-                                    <span class="fw-semibold">23%</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center small">
-                                    <span class="d-flex align-items-center gap-2"><span class="legend-dot" style="background:#38bdf8;"></span> Прямые ссылки</span>
-                                    <span class="fw-semibold">16%</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center small">
-                                    <span class="d-flex align-items-center gap-2"><span class="legend-dot" style="background:#f59e0b;"></span> Соцсети</span>
-                                    <span class="fw-semibold">12%</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center small">
-                                    <span class="d-flex align-items-center gap-2"><span class="legend-dot" style="background:#e2e8f0;"></span> Другие</span>
-                                    <span class="fw-semibold">7%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-    </div>
-</div>
-
-<!-- Bootstrap 5.3 JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Собственный JS -->
-<script src="js/main.js"></script>
 </body>
 </html>
+
